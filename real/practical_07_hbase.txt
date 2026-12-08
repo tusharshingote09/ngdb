@@ -1,0 +1,79 @@
+# Practical No. 07: HBase Tables & DML Queries (HBase Shell)
+
+# Part 1: Students Table
+create 'students', 'info'
+list
+describe 'students'
+
+put 'students', '101', 'info:name', 'Asha'
+put 'students', '101', 'info:city', 'Pune'
+put 'students', '102', 'info:name', 'Ravi'
+put 'students', '102', 'info:city', 'Mumbai'
+put 'students', '103', 'info:name', 'Neha'
+put 'students', '103', 'info:city', 'Delhi'
+
+get 'students', '102'
+get 'students', '101', {COLUMN => 'info:name'}
+scan 'students'
+scan 'students', {LIMIT => 2}
+
+scan 'students', {FILTER => "PrefixFilter('10')"}
+scan 'students', {FILTER => "ValueFilter(=, 'regexstring:^Mumbai$')"}
+
+put 'students', '103', 'info:city', 'Bengaluru'
+count 'students'
+delete 'students', '101', 'info:city'
+get 'students', '101'
+
+disable 'students'
+alter 'students', {NAME => 'info', VERSIONS => 3}
+enable 'students'
+
+put 'students', '102', 'info:city', 'Mumbai'
+put 'students', '102', 'info:city', 'Navi Mumbai'
+put 'students', '102', 'info:city', 'Thane'
+get 'students', '102', {COLUMN => 'info:city', VERSIONS => 3}
+
+# Part 2: Employee Table
+create 'employee', 'personal', 'job'
+
+put 'employee', 'E01', 'personal:name', 'Asha'
+put 'employee', 'E01', 'personal:gender', 'F'
+put 'employee', 'E01', 'personal:city', 'Pune'
+put 'employee', 'E01', 'job:designation', 'Analyst'
+put 'employee', 'E01', 'job:salary', '45000'
+put 'employee', 'E01', 'job:department', 'Finance'
+
+put 'employee', 'E02', 'personal:name', 'Ravi'
+put 'employee', 'E02', 'personal:gender', 'M'
+put 'employee', 'E02', 'personal:city', 'Mumbai'
+put 'employee', 'E02', 'job:designation', 'HR Manager'
+put 'employee', 'E02', 'job:salary', '48000'
+put 'employee', 'E02', 'job:department', 'HR'
+
+put 'employee', 'E03', 'personal:name', 'Neha'
+put 'employee', 'E03', 'personal:gender', 'F'
+put 'employee', 'E03', 'personal:city', 'Pune'
+put 'employee', 'E03', 'job:designation', 'Developer'
+put 'employee', 'E03', 'job:salary', '55000'
+put 'employee', 'E03', 'job:department', 'IT'
+
+put 'employee', 'E05', 'personal:name', 'Meera'
+put 'employee', 'E05', 'personal:gender', 'F'
+put 'employee', 'E05', 'personal:city', 'Bangalore'
+put 'employee', 'E05', 'job:designation', 'HR Executive'
+put 'employee', 'E05', 'job:salary', '40000'
+put 'employee', 'E05', 'job:department', 'HR'
+
+scan 'employee'
+get 'employee', 'E03'
+scan 'employee', {COLUMNS => ['personal:name']}
+scan 'employee', {FILTER => "SingleColumnValueFilter('personal','city',=,'binary:Pune')"}
+scan 'employee', {FILTER => "SingleColumnValueFilter('job','salary',>,'binary:50000')"}
+scan 'employee', {FILTER => "SingleColumnValueFilter('job','department',=,'binary:IT')"}
+scan 'employee', {FILTER => "FilterList(ALL, SingleColumnValueFilter('personal','city',=,'binary:Pune'), SingleColumnValueFilter('job','department',=,'binary:IT'))"}
+scan 'employee', {FILTER => "ValueFilter(=,'substring:Manager')"}
+
+put 'employee', 'E03', 'job:salary', '58000'
+deleteall 'employee', 'E05'
+count 'employee'

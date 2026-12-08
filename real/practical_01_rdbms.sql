@@ -1,0 +1,32 @@
+-- Practical No. 01: Perform DDL, DML and TCL queries in any RDBMS
+
+CREATE DATABASE Employee;
+USE Employee;
+
+CREATE TABLE employees (
+    ID INT PRIMARY KEY AUTO_INCREMENT,
+    NAME VARCHAR(30),
+    AGE INT,
+    SALARY DECIMAL(10, 2),
+    JOIN_DATE DATE
+);
+
+ALTER TABLE employees ADD COLUMN EMAIL VARCHAR(39);
+DESC employees;
+
+INSERT INTO employees (ID, NAME, AGE, SALARY, JOIN_DATE)
+VALUES
+    (1, 'DAVE', 23, 23456, '2020-04-24'),
+    (2, 'SAM', 21, 20000, '2011-12-12'),
+    (3, 'BRARIYAN', 32, 3000, '2011-12-23');
+
+SELECT * FROM employees;
+
+UPDATE employees
+SET SALARY = 3000
+WHERE NAME = 'BRARIYAN';
+
+DELETE FROM employees
+WHERE ID = 3;
+
+SELECT * FROM employees;
